@@ -11,8 +11,9 @@ Elytras Mod Manager (EMM) without its implementation source. This export matches
   with (`MM_Rect`, `MM_Dot`, `MM_Heart`, `MM_Glyph`, `MM_HsvWheel`). Their paths match EMM's runtime
   assets.
 - **`UeApi/`** — AssetGen declarations for the public interfaces, the `EmmApi` library and widget
-  components, with the generated native headers their includes require, and `Game/EmmVersion.h`
-  (see Versions below). The compiler still needs its matching game SDK's UeApi tables.
+  components, written by AssetGen from EMM's own source, with the native headers their includes
+  require, and `Game/EmmVersion.h` (see Versions below). The compiler still needs its matching game
+  SDK's UeApi tables.
 
 The public surface includes `EmmApi`, `ILogger`, `IAssetManager`, `IPropertyLibrary`,
 `IActorLibrary`, `IMaterialRegistry`, `IMod`, `IComponent`, the ordered-initialization base
@@ -39,15 +40,18 @@ runtime implementations. Keep your own mod assets under a separate package root.
 
 ## AssetGen use
 
-Include the needed headers under `UeApi/Game/`, for example `EmmApi_C.h`, `ILogger_C.h` and
-`IActorLibrary_C.h`. Compile with AssetGen and the game's matching native SDK, without including
-EMM's source. The getters take a world-context object and return an interface or null:
+Include the needed headers under `UeApi/Game/`, for example `UEmmApi.h`, `ILogger.h` and
+`IActorLibrary.h`. Each header is named for its type, prefixed as the game's Blueprint classes are
+(`U` for an object, `A` for an actor, `I` for an interface, `F` for a struct, `E` for an enum).
+The cooked spellings (`EmmApi_C.h`, `EmmApi_C`) remain as aliases. Compile with AssetGen and the
+game's matching native SDK, without including EMM's source. The getters take a world-context
+object and return an interface or null:
 
 ```cpp
-auto Logger = EmmApi_C::GetLogger(this);
-auto Actors = EmmApi_C::GetActorLibrary(this);
+auto Logger = UEmmApi::GetLogger(this);
+auto Actors = UEmmApi::GetActorLibrary(this);
 if (Logger != nullptr && Actors != nullptr) {
-    EmmApi_C::Log(this, 1, "MyMod", "MyMod ready"); // severity 1 is Info
+    UEmmApi::Log(this, ELogLevel::Info, "MyMod", "MyMod ready");
     Logger->RequestFlush();
 }
 ```
@@ -55,10 +59,9 @@ if (Logger != nullptr && Actors != nullptr) {
 Call after EMM's services are ready. A getter may return null during startup; handle that case.
 The same exclude-from-pak rule applies to an AssetGen consumer.
 
-`Game/ActorBase_C.h` includes and publicly inherits `IMod_C` and `IComponent_C`, matching EMM's
-class contract. A C++ consumer can derive `ActorBase_C` and use those interfaces without
-redeclaring them. Generate these headers with `genueapi --game` pointed at EMM's cooked Content;
-the SDK dump alone does not contain the implemented-interface lists.
+`Game/AActorBase.h` includes and publicly inherits `IMod` and `IComponent`, matching EMM's
+class contract. A C++ consumer can derive `AActorBase` and use those interfaces without
+redeclaring them.
 
 ## Ordered initialization in Blueprint
 
@@ -108,11 +111,8 @@ widget components, UI materials and fonts. A mod without a manifest is not check
 
 ## Current limits
 
-These C++ declarations come from genueapi. `EmmApi::Log` accepts a byte severity: Debug 0,
-Info 1, Warning 2, Error 3, Fatal 4; `ILogger::LogMessage` takes the typed `ELogLevel`. Some
-widget enum/struct members (and the `LogEntry` struct) await the AssetGen-native API header
-writer. Do not treat the typed C++ API as complete. `ModManifest` has no editor stub in this
-export, so a manifest is written in C++ (AssetGen) for now.
+`ModManifest` has no editor stub in this export, so a manifest is written in C++ (AssetGen) for
+now.
 
 Editor pins naming private services or hub classes remain unresolved; the implementation classes
 are deliberately absent. Those references can produce missing-class warnings (`Widget`,
@@ -123,11 +123,11 @@ pending.
 
 ## Regeneration
 
-In the EMM source checkout, build EMM with API generation enabled, generate UeApi from a Dumper-7
-dump with EMM loaded, then run:
+In the EMM source checkout, build EMM with API generation enabled (bpbuild then also has AssetGen
+write its headers), then run:
 
 ```text
-python BpMods/tools/emmapi_export.py <this checkout> --editor-content <uncooked Content> --ueapi <genueapi output>
+python BpMods/tools/emmapi_export.py <this checkout> --editor-content <uncooked Content>
 ```
 
 Repeat `--editor-content` for separate editor projects containing the remade fonts/textures and

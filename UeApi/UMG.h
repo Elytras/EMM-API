@@ -585,24 +585,17 @@ private:
     };
 };
 
-class URichTextBlockDecorator : public UObject
-{
-public:
-    UE_CLASS("/Script/UMG", "RichTextBlockDecorator");
-};
-
-class URichTextBlockImageDecorator : public URichTextBlockDecorator
-{
-public:
-    UE_CLASS("/Script/UMG", "RichTextBlockImageDecorator");
-    class UDataTable* ImageSet;
-};
-
 class IUserObjectListEntry
 {
 public:
     UE_CLASS("/Script/UMG", "UserObjectListEntry");
     void OnListItemObjectSet(class UObject* ListItemObject);
+};
+
+class URichTextBlockDecorator : public UObject
+{
+public:
+    UE_CLASS("/Script/UMG", "RichTextBlockDecorator");
 };
 
 class UWidgetComponent : public UMeshComponent
@@ -825,30 +818,6 @@ private:
     struct UeMarkers
     {
         static constexpr const char* OnUserScrolled__UeDispatcher = "Assignable";
-    };
-};
-
-class UDragDropOperation : public UObject
-{
-public:
-    UE_CLASS("/Script/UMG", "DragDropOperation");
-    FString Tag;
-    class UObject* Payload;
-    UE_READONLY class UWidget* DefaultDragVisual;
-    TEnum<EDragPivot> Pivot;
-    FVector2D Offset;
-    TMulticastInlineDelegate<void(class UDragDropOperation* Operation)> OnDrop;
-    TMulticastInlineDelegate<void(class UDragDropOperation* Operation)> OnDragCancelled;
-    TMulticastInlineDelegate<void(class UDragDropOperation* Operation)> OnDragged;
-    void DragCancelled(const FPointerEvent& PointerEvent);
-    void Dragged(const FPointerEvent& PointerEvent);
-    void Drop(const FPointerEvent& PointerEvent);
-private:
-    struct UeMarkers
-    {
-        static constexpr const char* OnDrop__UeDispatcher = "Assignable";
-        static constexpr const char* OnDragCancelled__UeDispatcher = "Assignable";
-        static constexpr const char* OnDragged__UeDispatcher = "Assignable";
     };
 };
 
@@ -1468,6 +1437,122 @@ public:
     UE_PURE class UWidget* GetWidgetAtIndex(int Index_0) const;
 };
 
+class URichTextBlockImageDecorator : public URichTextBlockDecorator
+{
+public:
+    UE_CLASS("/Script/UMG", "RichTextBlockImageDecorator");
+    class UDataTable* ImageSet;
+};
+
+class UPropertyBinding : public UObject
+{
+public:
+    UE_CLASS("/Script/UMG", "PropertyBinding");
+    TWeakObjectPtr<class UObject> SourceObject;
+    FDynamicPropertyPath SourcePath;
+    FName DestinationProperty;
+};
+
+class UInt32Binding : public UPropertyBinding
+{
+public:
+    UE_CLASS("/Script/UMG", "Int32Binding");
+    int GetValue() const;
+};
+
+class UListViewDesignerPreviewItem : public UObject
+{
+public:
+    UE_CLASS("/Script/UMG", "ListViewDesignerPreviewItem");
+};
+
+class UGridSlot : public UPanelSlot
+{
+public:
+    UE_CLASS("/Script/UMG", "GridSlot");
+    UE_READONLY FMargin Padding;
+    UE_READONLY TEnum<EHorizontalAlignment> HorizontalAlignment;
+    UE_READONLY TEnum<EVerticalAlignment> VerticalAlignment;
+    UE_READONLY int Row;
+    UE_READONLY int RowSpan;
+    UE_READONLY int Column;
+    UE_READONLY int ColumnSpan;
+    UE_READONLY int Layer;
+    UE_READONLY FVector2D Nudge;
+    void SetColumn(int InColumn);
+    void SetColumnSpan(int InColumnSpan);
+    void SetHorizontalAlignment(TEnum<EHorizontalAlignment> InHorizontalAlignment);
+    void SetLayer(int InLayer);
+    void SetNudge(FVector2D InNudge);
+    void SetPadding(FMargin InPadding);
+    void SetRow(int InRow);
+    void SetRowSpan(int InRowSpan);
+    void SetVerticalAlignment(TEnum<EVerticalAlignment> InVerticalAlignment);
+};
+
+class UUserObjectListEntryLibrary : public UBlueprintFunctionLibrary
+{
+public:
+    UE_CLASS("/Script/UMG", "UserObjectListEntryLibrary");
+    UE_PURE static class UObject* GetListItemObject(TScriptInterface<class IUserObjectListEntry> UserObjectListEntry);
+};
+
+class UButtonSlot : public UPanelSlot
+{
+public:
+    UE_CLASS("/Script/UMG", "ButtonSlot");
+    UE_READONLY FMargin Padding;
+    UE_READONLY TEnum<EHorizontalAlignment> HorizontalAlignment;
+    UE_READONLY TEnum<EVerticalAlignment> VerticalAlignment;
+    void SetHorizontalAlignment(TEnum<EHorizontalAlignment> InHorizontalAlignment);
+    void SetPadding(FMargin InPadding);
+    void SetVerticalAlignment(TEnum<EVerticalAlignment> InVerticalAlignment);
+};
+
+class UMouseCursorBinding : public UPropertyBinding
+{
+public:
+    UE_CLASS("/Script/UMG", "MouseCursorBinding");
+    TEnum<EMouseCursor> GetValue() const;
+};
+
+class UInvalidationBox : public UContentWidget
+{
+public:
+    UE_CLASS("/Script/UMG", "InvalidationBox");
+    bool bCanCache;
+    bool CacheRelativeTransforms;
+    void InvalidateCache();
+    void SetCanCache(bool CanCache);
+    UE_PURE bool GetCanCache() const;
+};
+
+class UDynamicEntryBoxBase : public UWidget
+{
+public:
+    UE_CLASS("/Script/UMG", "DynamicEntryBoxBase");
+    TEnum<EDynamicBoxType> EntryBoxType;
+    UE_READONLY FVector2D EntrySpacing;
+    UE_READONLY TArray<FVector2D> SpacingPattern;
+    UE_READONLY FSlateChildSize EntrySizeRule;
+    UE_READONLY TEnum<EHorizontalAlignment> EntryHorizontalAlignment;
+    UE_READONLY TEnum<EVerticalAlignment> EntryVerticalAlignment;
+    UE_READONLY int MaxElementSize;
+    UE_READONLY FRadialBoxSettings RadialBoxSettings;
+    FUserWidgetPool EntryWidgetPool;
+    void SetEntrySpacing(const FVector2D& InEntrySpacing);
+    void SetRadialSettings(const FRadialBoxSettings& InSettings);
+    UE_PURE TArray<class UUserWidget*> GetAllEntries() const;
+    UE_PURE int GetNumEntries() const;
+};
+
+class UCanvasPanel : public UPanelWidget
+{
+public:
+    UE_CLASS("/Script/UMG", "CanvasPanel");
+    class UCanvasPanelSlot* AddChildToCanvas(class UWidget* Content);
+};
+
 class UInputKeySelector : public UWidget
 {
 public:
@@ -1501,70 +1586,6 @@ private:
     };
 };
 
-class UUserObjectListEntryLibrary : public UBlueprintFunctionLibrary
-{
-public:
-    UE_CLASS("/Script/UMG", "UserObjectListEntryLibrary");
-    UE_PURE static class UObject* GetListItemObject(TScriptInterface<class IUserObjectListEntry> UserObjectListEntry);
-};
-
-class UPropertyBinding : public UObject
-{
-public:
-    UE_CLASS("/Script/UMG", "PropertyBinding");
-    TWeakObjectPtr<class UObject> SourceObject;
-    FDynamicPropertyPath SourcePath;
-    FName DestinationProperty;
-};
-
-class UFloatBinding : public UPropertyBinding
-{
-public:
-    UE_CLASS("/Script/UMG", "FloatBinding");
-    float GetValue() const;
-};
-
-class IUserListEntry
-{
-public:
-    UE_CLASS("/Script/UMG", "UserListEntry");
-    void BP_OnEntryReleased();
-    void BP_OnItemExpansionChanged(bool bIsExpanded);
-    void BP_OnItemSelectionChanged(bool bIsSelected);
-};
-
-class UBrushBinding : public UPropertyBinding
-{
-public:
-    UE_CLASS("/Script/UMG", "BrushBinding");
-    FSlateBrush GetValue() const;
-};
-
-class UListViewDesignerPreviewItem : public UObject
-{
-public:
-    UE_CLASS("/Script/UMG", "ListViewDesignerPreviewItem");
-};
-
-class UInt32Binding : public UPropertyBinding
-{
-public:
-    UE_CLASS("/Script/UMG", "Int32Binding");
-    int GetValue() const;
-};
-
-class UButtonSlot : public UPanelSlot
-{
-public:
-    UE_CLASS("/Script/UMG", "ButtonSlot");
-    UE_READONLY FMargin Padding;
-    UE_READONLY TEnum<EHorizontalAlignment> HorizontalAlignment;
-    UE_READONLY TEnum<EVerticalAlignment> VerticalAlignment;
-    void SetHorizontalAlignment(TEnum<EHorizontalAlignment> InHorizontalAlignment);
-    void SetPadding(FMargin InPadding);
-    void SetVerticalAlignment(TEnum<EVerticalAlignment> InVerticalAlignment);
-};
-
 class UHorizontalBoxSlot : public UPanelSlot
 {
 public:
@@ -1577,13 +1598,6 @@ public:
     void SetPadding(FMargin InPadding);
     void SetSize(FSlateChildSize InSize);
     void SetVerticalAlignment(TEnum<EVerticalAlignment> InVerticalAlignment);
-};
-
-class UHorizontalBox : public UPanelWidget
-{
-public:
-    UE_CLASS("/Script/UMG", "HorizontalBox");
-    class UHorizontalBoxSlot* AddChildToHorizontalBox(class UWidget* Content);
 };
 
 class UAsyncTaskDownloadImage : public UBlueprintAsyncActionBase
@@ -1653,11 +1667,11 @@ public:
     void SetVerticalAlignment(TEnum<EVerticalAlignment> InVerticalAlignment);
 };
 
-class UCanvasPanel : public UPanelWidget
+class UBrushBinding : public UPropertyBinding
 {
 public:
-    UE_CLASS("/Script/UMG", "CanvasPanel");
-    class UCanvasPanelSlot* AddChildToCanvas(class UWidget* Content);
+    UE_CLASS("/Script/UMG", "BrushBinding");
+    FSlateBrush GetValue() const;
 };
 
 class UCanvasPanelSlot : public UPanelSlot
@@ -1717,23 +1731,28 @@ public:
     FSlateColor GetSlateValue() const;
 };
 
-class UDynamicEntryBoxBase : public UWidget
+class UDragDropOperation : public UObject
 {
 public:
-    UE_CLASS("/Script/UMG", "DynamicEntryBoxBase");
-    TEnum<EDynamicBoxType> EntryBoxType;
-    UE_READONLY FVector2D EntrySpacing;
-    UE_READONLY TArray<FVector2D> SpacingPattern;
-    UE_READONLY FSlateChildSize EntrySizeRule;
-    UE_READONLY TEnum<EHorizontalAlignment> EntryHorizontalAlignment;
-    UE_READONLY TEnum<EVerticalAlignment> EntryVerticalAlignment;
-    UE_READONLY int MaxElementSize;
-    UE_READONLY FRadialBoxSettings RadialBoxSettings;
-    FUserWidgetPool EntryWidgetPool;
-    void SetEntrySpacing(const FVector2D& InEntrySpacing);
-    void SetRadialSettings(const FRadialBoxSettings& InSettings);
-    UE_PURE TArray<class UUserWidget*> GetAllEntries() const;
-    UE_PURE int GetNumEntries() const;
+    UE_CLASS("/Script/UMG", "DragDropOperation");
+    FString Tag;
+    class UObject* Payload;
+    UE_READONLY class UWidget* DefaultDragVisual;
+    TEnum<EDragPivot> Pivot;
+    FVector2D Offset;
+    TMulticastInlineDelegate<void(class UDragDropOperation* Operation)> OnDrop;
+    TMulticastInlineDelegate<void(class UDragDropOperation* Operation)> OnDragCancelled;
+    TMulticastInlineDelegate<void(class UDragDropOperation* Operation)> OnDragged;
+    void DragCancelled(const FPointerEvent& PointerEvent);
+    void Dragged(const FPointerEvent& PointerEvent);
+    void Drop(const FPointerEvent& PointerEvent);
+private:
+    struct UeMarkers
+    {
+        static constexpr const char* OnDrop__UeDispatcher = "Assignable";
+        static constexpr const char* OnDragCancelled__UeDispatcher = "Assignable";
+        static constexpr const char* OnDragged__UeDispatcher = "Assignable";
+    };
 };
 
 class UDynamicEntryBox : public UDynamicEntryBoxBase
@@ -1771,39 +1790,27 @@ private:
     };
 };
 
-class UGridSlot : public UPanelSlot
+class UFloatBinding : public UPropertyBinding
 {
 public:
-    UE_CLASS("/Script/UMG", "GridSlot");
-    UE_READONLY FMargin Padding;
-    UE_READONLY TEnum<EHorizontalAlignment> HorizontalAlignment;
-    UE_READONLY TEnum<EVerticalAlignment> VerticalAlignment;
-    UE_READONLY int Row;
-    UE_READONLY int RowSpan;
-    UE_READONLY int Column;
-    UE_READONLY int ColumnSpan;
-    UE_READONLY int Layer;
-    UE_READONLY FVector2D Nudge;
-    void SetColumn(int InColumn);
-    void SetColumnSpan(int InColumnSpan);
-    void SetHorizontalAlignment(TEnum<EHorizontalAlignment> InHorizontalAlignment);
-    void SetLayer(int InLayer);
-    void SetNudge(FVector2D InNudge);
-    void SetPadding(FMargin InPadding);
-    void SetRow(int InRow);
-    void SetRowSpan(int InRowSpan);
-    void SetVerticalAlignment(TEnum<EVerticalAlignment> InVerticalAlignment);
+    UE_CLASS("/Script/UMG", "FloatBinding");
+    float GetValue() const;
 };
 
-class UInvalidationBox : public UContentWidget
+class UHorizontalBox : public UPanelWidget
 {
 public:
-    UE_CLASS("/Script/UMG", "InvalidationBox");
-    bool bCanCache;
-    bool CacheRelativeTransforms;
-    void InvalidateCache();
-    void SetCanCache(bool CanCache);
-    UE_PURE bool GetCanCache() const;
+    UE_CLASS("/Script/UMG", "HorizontalBox");
+    class UHorizontalBoxSlot* AddChildToHorizontalBox(class UWidget* Content);
+};
+
+class IUserListEntry
+{
+public:
+    UE_CLASS("/Script/UMG", "UserListEntry");
+    void BP_OnEntryReleased();
+    void BP_OnItemExpansionChanged(bool bIsExpanded);
+    void BP_OnItemSelectionChanged(bool bIsSelected);
 };
 
 class UUserListEntryLibrary : public UBlueprintFunctionLibrary
@@ -1813,13 +1820,6 @@ public:
     UE_PURE static class UListViewBase* GetOwningListView(TScriptInterface<class IUserListEntry> UserListEntry);
     UE_PURE static bool IsListItemExpanded(TScriptInterface<class IUserListEntry> UserListEntry);
     UE_PURE static bool IsListItemSelected(TScriptInterface<class IUserListEntry> UserListEntry);
-};
-
-class UMouseCursorBinding : public UPropertyBinding
-{
-public:
-    UE_CLASS("/Script/UMG", "MouseCursorBinding");
-    TEnum<EMouseCursor> GetValue() const;
 };
 
 class UMovieScene2DTransformPropertySystem : public UMovieScenePropertySystem

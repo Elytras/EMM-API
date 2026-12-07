@@ -509,36 +509,38 @@ public:
     TArray<class UMovieSceneSection*> Sections;
 };
 
-class UMovieScenePropertySystem : public UMovieSceneEntitySystem
+class UMovieSceneColorSection : public UMovieSceneSection
 {
 public:
-    UE_CLASS("/Script/MovieSceneTracks", "MovieScenePropertySystem");
-    class UMovieScenePropertyInstantiatorSystem* InstantiatorSystem;
+    UE_CLASS("/Script/MovieSceneTracks", "MovieSceneColorSection");
+    FMovieSceneFloatChannel RedCurve;
+    FMovieSceneFloatChannel GreenCurve;
+    FMovieSceneFloatChannel BlueCurve;
+    FMovieSceneFloatChannel AlphaCurve;
 };
 
-class UMovieSceneColorPropertySystem : public UMovieScenePropertySystem
+class UMovieScene3DConstraintSection : public UMovieSceneSection
 {
 public:
-    UE_CLASS("/Script/MovieSceneTracks", "MovieSceneColorPropertySystem");
+    UE_CLASS("/Script/MovieSceneTracks", "MovieScene3DConstraintSection");
+    FGuid ConstraintId;
+    FMovieSceneObjectBindingID ConstraintBindingID;
+    void SetConstraintBindingID(const FMovieSceneObjectBindingID& InConstraintBindingID);
+    UE_PURE FMovieSceneObjectBindingID GetConstraintBindingID() const;
 };
 
-class UIntegerChannelEvaluatorSystem : public UMovieSceneEntitySystem
+class UMovieSceneEventSection : public UMovieSceneSection
 {
 public:
-    UE_CLASS("/Script/MovieSceneTracks", "IntegerChannelEvaluatorSystem");
+    UE_CLASS("/Script/MovieSceneTracks", "MovieSceneEventSection");
+    FNameCurve Events;
+    FMovieSceneEventSectionData EventData;
 };
 
-class UMovieSceneEventSectionBase : public UMovieSceneSection
+class UByteChannelEvaluatorSystem : public UMovieSceneEntitySystem
 {
 public:
-    UE_CLASS("/Script/MovieSceneTracks", "MovieSceneEventSectionBase");
-};
-
-class UMovieSceneEventRepeaterSection : public UMovieSceneEventSectionBase
-{
-public:
-    UE_CLASS("/Script/MovieSceneTracks", "MovieSceneEventRepeaterSection");
-    FMovieSceneEvent Event;
+    UE_CLASS("/Script/MovieSceneTracks", "ByteChannelEvaluatorSystem");
 };
 
 class UMovieSceneEventSystem : public UMovieSceneEntitySystem
@@ -547,16 +549,10 @@ public:
     UE_CLASS("/Script/MovieSceneTracks", "MovieSceneEventSystem");
 };
 
-class UMovieScenePostSpawnEventSystem : public UMovieSceneEventSystem
+class UMovieScenePostEvalEventSystem : public UMovieSceneEventSystem
 {
 public:
-    UE_CLASS("/Script/MovieSceneTracks", "MovieScenePostSpawnEventSystem");
-};
-
-class UByteChannelEvaluatorSystem : public UMovieSceneEntitySystem
-{
-public:
-    UE_CLASS("/Script/MovieSceneTracks", "ByteChannelEvaluatorSystem");
+    UE_CLASS("/Script/MovieSceneTracks", "MovieScenePostEvalEventSystem");
 };
 
 class UFloatChannelEvaluatorSystem : public UMovieSceneEntitySystem
@@ -572,14 +568,10 @@ public:
     UE_PURE FTransform BP_GetTransformOrigin() const;
 };
 
-class UMovieScene3DConstraintSection : public UMovieSceneSection
+class UIntegerChannelEvaluatorSystem : public UMovieSceneEntitySystem
 {
 public:
-    UE_CLASS("/Script/MovieSceneTracks", "MovieScene3DConstraintSection");
-    FGuid ConstraintId;
-    FMovieSceneObjectBindingID ConstraintBindingID;
-    void SetConstraintBindingID(const FMovieSceneObjectBindingID& InConstraintBindingID);
-    UE_PURE FMovieSceneObjectBindingID GetConstraintBindingID() const;
+    UE_CLASS("/Script/MovieSceneTracks", "IntegerChannelEvaluatorSystem");
 };
 
 class UMovieScene3DAttachSection : public UMovieScene3DConstraintSection
@@ -625,6 +617,13 @@ class UMovieScene3DPathTrack : public UMovieScene3DConstraintTrack
 {
 public:
     UE_CLASS("/Script/MovieSceneTracks", "MovieScene3DPathTrack");
+};
+
+class UMovieScenePropertySystem : public UMovieSceneEntitySystem
+{
+public:
+    UE_CLASS("/Script/MovieSceneTracks", "MovieScenePropertySystem");
+    class UMovieScenePropertyInstantiatorSystem* InstantiatorSystem;
 };
 
 class UMovieScene3DTransformPropertySystem : public UMovieScenePropertySystem
@@ -852,14 +851,10 @@ public:
     UE_CLASS("/Script/MovieSceneTracks", "MovieSceneCinematicShotTrack");
 };
 
-class UMovieSceneColorSection : public UMovieSceneSection
+class UMovieSceneColorPropertySystem : public UMovieScenePropertySystem
 {
 public:
-    UE_CLASS("/Script/MovieSceneTracks", "MovieSceneColorSection");
-    FMovieSceneFloatChannel RedCurve;
-    FMovieSceneFloatChannel GreenCurve;
-    FMovieSceneFloatChannel BlueCurve;
-    FMovieSceneFloatChannel AlphaCurve;
+    UE_CLASS("/Script/MovieSceneTracks", "MovieSceneColorPropertySystem");
 };
 
 class UMovieSceneColorTrack : public UMovieScenePropertyTrack
@@ -931,12 +926,17 @@ public:
     UE_CLASS("/Script/MovieSceneTracks", "MovieSceneEulerTransformTrack");
 };
 
-class UMovieSceneEventSection : public UMovieSceneSection
+class UMovieSceneEventSectionBase : public UMovieSceneSection
 {
 public:
-    UE_CLASS("/Script/MovieSceneTracks", "MovieSceneEventSection");
-    FNameCurve Events;
-    FMovieSceneEventSectionData EventData;
+    UE_CLASS("/Script/MovieSceneTracks", "MovieSceneEventSectionBase");
+};
+
+class UMovieSceneEventRepeaterSection : public UMovieSceneEventSectionBase
+{
+public:
+    UE_CLASS("/Script/MovieSceneTracks", "MovieSceneEventRepeaterSection");
+    FMovieSceneEvent Event;
 };
 
 class UMovieScenePreSpawnEventSystem : public UMovieSceneEventSystem
@@ -945,10 +945,10 @@ public:
     UE_CLASS("/Script/MovieSceneTracks", "MovieScenePreSpawnEventSystem");
 };
 
-class UMovieScenePostEvalEventSystem : public UMovieSceneEventSystem
+class UMovieScenePostSpawnEventSystem : public UMovieSceneEventSystem
 {
 public:
-    UE_CLASS("/Script/MovieSceneTracks", "MovieScenePostEvalEventSystem");
+    UE_CLASS("/Script/MovieSceneTracks", "MovieScenePostSpawnEventSystem");
 };
 
 class UMovieSceneEventTrack : public UMovieSceneNameableTrack
