@@ -116,11 +116,9 @@ export, so a manifest is written in C++ (AssetGen) for now.
 
 Editor pins naming private services or hub classes remain unresolved; the implementation classes
 are deliberately absent. Those references can produce missing-class warnings (`Widget`,
-`HintStage`, `LoggerState`). All 97 exported assets load in a headless UE 4.27 project with DRG's
-native modules. One known fault: the ten `*ArraySave` saves under `Savegame/GenericSaves/Arrays`
-report their `Map` variable invalid ("struct ... is empty") when one is opened before its wrapper
-struct under `_Shared/Structs/Arrays/Wrappers` has loaded; open the wrapper struct first and they
-compile. Visual appearance and event-binding checks for components other than BasicButton remain
+`HintStage`, `LoggerState`). All 97 exported assets load and compile in a headless UE 4.27
+project with DRG's native modules, in any order. Visual appearance and event-binding checks for
+components other than BasicButton remain
 pending.
 
 ## Regeneration
