@@ -2414,10 +2414,10 @@ private:
     };
 };
 
-class UTextBuffer : public UObject
+class UGCObjectReferencer : public UObject
 {
 public:
-    UE_CLASS("/Script/CoreUObject", "TextBuffer");
+    UE_CLASS("/Script/CoreUObject", "GCObjectReferencer");
 };
 
 class UPropertyWrapper : public UObject
@@ -2432,22 +2432,22 @@ public:
     UE_CLASS("/Script/CoreUObject", "MulticastDelegatePropertyWrapper");
 };
 
-class UMulticastInlineDelegatePropertyWrapper : public UMulticastDelegatePropertyWrapper
-{
-public:
-    UE_CLASS("/Script/CoreUObject", "MulticastInlineDelegatePropertyWrapper");
-};
-
 class UProperty : public UField
 {
 public:
     UE_CLASS("/Script/CoreUObject", "Property");
 };
 
-class UStructProperty : public UProperty
+class UStrProperty : public UProperty
 {
 public:
-    UE_CLASS("/Script/CoreUObject", "StructProperty");
+    UE_CLASS("/Script/CoreUObject", "StrProperty");
+};
+
+class UObjectRedirector : public UObject
+{
+public:
+    UE_CLASS("/Script/CoreUObject", "ObjectRedirector");
 };
 
 class IInterface
@@ -2456,10 +2456,16 @@ public:
     UE_CLASS("/Script/CoreUObject", "Interface");
 };
 
-class ULinkerPlaceholderExportObject : public UObject
+class UTextBuffer : public UObject
 {
 public:
-    UE_CLASS("/Script/CoreUObject", "LinkerPlaceholderExportObject");
+    UE_CLASS("/Script/CoreUObject", "TextBuffer");
+};
+
+class ULinkerPlaceholderClass : public UClass
+{
+public:
+    UE_CLASS("/Script/CoreUObject", "LinkerPlaceholderClass");
 };
 
 class UPackage : public UObject
@@ -2468,22 +2474,16 @@ public:
     UE_CLASS("/Script/CoreUObject", "Package");
 };
 
-class UNumericProperty : public UProperty
+class UBoolProperty : public UProperty
 {
 public:
-    UE_CLASS("/Script/CoreUObject", "NumericProperty");
+    UE_CLASS("/Script/CoreUObject", "BoolProperty");
 };
 
-class UGCObjectReferencer : public UObject
+class UPackageMap : public UObject
 {
 public:
-    UE_CLASS("/Script/CoreUObject", "GCObjectReferencer");
-};
-
-class UEnum : public UField
-{
-public:
-    UE_CLASS("/Script/CoreUObject", "Enum");
+    UE_CLASS("/Script/CoreUObject", "PackageMap");
 };
 
 class UFunction : public UStruct
@@ -2510,16 +2510,16 @@ public:
     UE_CLASS("/Script/CoreUObject", "DynamicClass");
 };
 
-class UPackageMap : public UObject
+class UEnum : public UField
 {
 public:
-    UE_CLASS("/Script/CoreUObject", "PackageMap");
+    UE_CLASS("/Script/CoreUObject", "Enum");
 };
 
-class ULinkerPlaceholderClass : public UClass
+class ULinkerPlaceholderExportObject : public UObject
 {
 public:
-    UE_CLASS("/Script/CoreUObject", "LinkerPlaceholderClass");
+    UE_CLASS("/Script/CoreUObject", "LinkerPlaceholderExportObject");
 };
 
 class ULinkerPlaceholderFunction : public UFunction
@@ -2532,12 +2532,6 @@ class UMetaData : public UObject
 {
 public:
     UE_CLASS("/Script/CoreUObject", "MetaData");
-};
-
-class UObjectRedirector : public UObject
-{
-public:
-    UE_CLASS("/Script/CoreUObject", "ObjectRedirector");
 };
 
 class UEnumProperty : public UProperty
@@ -2558,10 +2552,10 @@ public:
     UE_CLASS("/Script/CoreUObject", "ObjectPropertyBase");
 };
 
-class UBoolProperty : public UProperty
+class UNumericProperty : public UProperty
 {
 public:
-    UE_CLASS("/Script/CoreUObject", "BoolProperty");
+    UE_CLASS("/Script/CoreUObject", "NumericProperty");
 };
 
 class UByteProperty : public UNumericProperty
@@ -2684,10 +2678,10 @@ public:
     UE_CLASS("/Script/CoreUObject", "SoftClassProperty");
 };
 
-class UStrProperty : public UProperty
+class UStructProperty : public UProperty
 {
 public:
-    UE_CLASS("/Script/CoreUObject", "StrProperty");
+    UE_CLASS("/Script/CoreUObject", "StructProperty");
 };
 
 class UUInt16Property : public UNumericProperty
@@ -2718,4 +2712,10 @@ class UTextProperty : public UProperty
 {
 public:
     UE_CLASS("/Script/CoreUObject", "TextProperty");
+};
+
+class UMulticastInlineDelegatePropertyWrapper : public UMulticastDelegatePropertyWrapper
+{
+public:
+    UE_CLASS("/Script/CoreUObject", "MulticastInlineDelegatePropertyWrapper");
 };

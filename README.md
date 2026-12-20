@@ -6,7 +6,7 @@ Elytras Mod Manager (EMM) without its implementation source. This export matches
 
 ## Contents
 
-- **`Content/`** — uncooked UE 4.27 editor stubs, widget designer trees and the fonts,
+- **`Content/`** — uncooked UE 4.27 editor stubs (the manifest's `ModManifest` among them), widget designer trees and the fonts,
   materials and data dependencies their defaults reference, plus the UI materials EMM's hub draws
   with (`MM_Rect`, `MM_Dot`, `MM_Heart`, `MM_Glyph`, `MM_HsvWheel`). Their paths match EMM's runtime
   assets.
@@ -109,10 +109,12 @@ log and mod list. A mod with a manifest therefore has no `InitSpacerig` / `InitC
 **Core** covers ActorBase, IMod, EmmApi, ModSave and the service interfaces; **Hub** covers the
 widget components, UI materials and fonts. A mod without a manifest is not checked.
 
-## Current limits
+In the editor, create a Blueprint child of `/Game/_ElytrasMods/Api/ModManifest`, name it
+`EmmManifest`, and set its Class Defaults the same way. Here the numbers are typed in: this export
+is **Core 1.0** and **Hub 1.0** (`UeApi/Game/EmmVersion.h` has them). Keep the manifest's
+`SpaceRig` / `Cave` entries as soft class references, so it hard-references only `ModManifest`.
 
-`ModManifest` has no editor stub in this export, so a manifest is written in C++ (AssetGen) for
-now.
+## Current limits
 
 Editor pins naming private services or hub classes remain unresolved; the implementation classes
 are deliberately absent. Those references can produce missing-class warnings (`Widget`,

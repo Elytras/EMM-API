@@ -1026,10 +1026,10 @@ public:
     UE_CLASS("/Script/SlateCore", "SlateWidgetStyleContainerBase");
 };
 
-class USlateTypes : public UObject
+class IFontProviderInterface
 {
 public:
-    UE_CLASS("/Script/SlateCore", "SlateTypes");
+    UE_CLASS("/Script/SlateCore", "FontProviderInterface");
 };
 
 class UFontBulkData : public UObject
@@ -1044,10 +1044,10 @@ public:
     UE_CLASS("/Script/SlateCore", "FontFaceInterface");
 };
 
-class IFontProviderInterface
+class USlateTypes : public UObject
 {
 public:
-    UE_CLASS("/Script/SlateCore", "FontProviderInterface");
+    UE_CLASS("/Script/SlateCore", "SlateTypes");
 };
 
 class USlateWidgetStyleAsset : public UObject
